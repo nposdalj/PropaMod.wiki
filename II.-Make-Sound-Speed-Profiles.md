@@ -7,6 +7,7 @@ The script calls the function `hycom_sampleMonths.m`, which samples ocean state 
 
 # 2. User input
 `makeSSP.m` calculates sound speed profiles for all the sites in your region simultaneously.
+
 Before hitting RUN, under Parameters defined by user, enter:
 * The information for your input and export directories, as well as your local HYCOM download directory. (This local directory has been implemented in case your final directory is on Google Drive, as the scripts cannot save to there directly.)
 * The coordinates of your study sites.
