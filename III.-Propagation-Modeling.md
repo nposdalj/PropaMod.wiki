@@ -57,4 +57,9 @@ bellhop_PropMod.m also calls two functions in the Acoustics Toolbox:
 ## MATLAB crashes in the middle of generating propagation models
 Sometimes MATLAB may crash while generating large, data-heavy radials. This problem may not arise until the program encounters radials that have deep bathymetry and involve a larger set of data. This can crash MATLAB by overloading the computer's memory.
 
-To resolve this issue, consider [insert solution here].
+Fear not! See the instructions for resolving this issue at the end of Section 2 of the script.
+* Run Sections 8-10 *manually* to save your parameter file and the portion of DetSim_Workspace that has been generated thus far.
+* Then, change resumeRun from 0 to 1. Next to resumeRad, enter the radial which the program didn't complete.
+* Hit Run!
+* Completely new run folders will be generated, as well as a new DetSim_Workspace.
+* You will need to combine the two DetSim_Workspaces from the first and second halves manually before you can run pDetSim_constructWS. Do this using `CombineSplitWS.m`. To your final save directory, this script will output a combined workspace with the date of the first run, followed by *F*.
