@@ -63,3 +63,5 @@ Fear not! See the instructions for resolving this issue at the end of Section 2 
 * Hit Run!
 * Completely new run folders will be generated, as well as a new DetSim_Workspace.
 * You will need to combine the two DetSim_Workspaces from the first and second halves manually before you can run pDetSim_constructWS. Do this using `CombineSplitWS.m`. To your final save directory, this script will output a combined workspace with the date of the first run, followed by *F*.
+
+To avoid this problem, consider performing less runs simultaneously on the same machine.
