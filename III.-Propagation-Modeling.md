@@ -19,6 +19,10 @@ Before hitting RUN, under Parameters defined by user, enter:
   * Source depth
   * Hydrophone latitude, longitude, and depth
   * Source frequency(ies)
+* Acousto Elastic Half-Space Properties
+  * Shear Speed (default 150 m/s)
+  * Density (default 1.7 g/cm^3 - Chosen based on the average density of ocean sediments found by [Tenzer and Gladkikh (2014)](https://www.hindawi.com/journals/tswj/2014/823296/).
+  * Compressional attenuation (default 0.1)
 * Output range and resolution
   * Range of radials you want to model
   * Range resolution
@@ -29,6 +33,7 @@ Before hitting RUN, under Parameters defined by user, enter:
   * Minimum received level to plot
   * Received level colorbar maximum
   * Specify minimum depth, maximum depth, and step for polar plots
+* Special conditions, if a previous run crashed midway and you need to start in the middle
 
 # 3. Output
 Every time `bellhop_PropMod.m` is run, it creates new folders (with a name in the format YYMMDDx, where x is one letter of the alphabet) under the intermediate, save, and plot directories.
