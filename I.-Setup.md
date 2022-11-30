@@ -5,6 +5,7 @@ Using the PropagationModeling repository requires MATLAB 2016b or later. [Note t
 * The toolbox includes BELLHOP, the program used to model sound propagation. For more information on BELLHOP, see the program’s [documentation](http://oalib.hlsresearch.com/Rays/HLS-2010-1.pdf).
 * Download or clone the PropagationModeling repository.
 * **Add the toolbox and PropagationModeling to your MATLAB path.**
+* Download the GEBCO netCDF file from this [shared Google Drive folder](https://drive.google.com/drive/u/0/folders/1GobUAoGQKX4JoeOPWG7vZL_-Oa_sg_Hf).
 * On your device or on Google Drive, set up a directory for all of your data with the following subdirectories:
   * \HYCOM_oceanState
   * \SSPs
