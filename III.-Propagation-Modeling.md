@@ -1,5 +1,5 @@
 # Model sound propagation: `bellhop_PropMod.m`
-`bellhop_PropMod.m` constructs sound propagation radials around your site using your specified parameters, using BELLHOP. It saves .bty, .env, .shd, and .prt files to an intermediate directory (since BELLHOP cannot export files to Google Drive directly), before moving them to your final export directory along with a .txt file listing your parameters. bellhopDetRange.m also creates radial and polar plots and saves these in the export directory.
+`bellhop_PropMod.m` constructs sound propagation radials around your site using your specified parameters, using BELLHOP. It saves .bty, .env, .shd, and .prt files to an intermediate directory (since BELLHOP cannot export files to Google Drive directly) before moving them to your final export directory, along with a .txt file listing your parameters. Optionally, bellhopDetRange.m also creates radial and polar plots and saves these in the export directory.
 
 For more information on BELLHOP itself, please see the program’s [documentation](http://oalib.hlsresearch.com/Rays/HLS-2010-1.pdf).
 
@@ -21,7 +21,7 @@ Before hitting RUN, under Parameters defined by user, enter:
   * Source frequency(ies)
 * Acousto Elastic Half-Space Properties
   * Shear Speed (default 150 m/s)
-  * Density (default 1.7 g/cm^3 - Chosen based on the average density of ocean sediments found by [Tenzer and Gladkikh (2014)](https://www.hindawi.com/journals/tswj/2014/823296/).
+  * Density (default 1.7 g/cm^3 - Chosen based on the average density of ocean sediments found by [Tenzer and Gladkikh (2014)](https://www.hindawi.com/journals/tswj/2014/823296/)).
   * Compressional attenuation (default 0.1)
 * Output range and resolution
   * Range of radials you want to model
