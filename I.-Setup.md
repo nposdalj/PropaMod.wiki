@@ -13,3 +13,4 @@ Using the PropaMod repository requires MATLAB 2016b or later. [Note to fact chec
   * \Radials
   * \Plots
   * \DetSim_Workspace
+  * \Sediment_Data     <- ONLY required if using bottom model Options G or Y in bellhop_PropMod.m
