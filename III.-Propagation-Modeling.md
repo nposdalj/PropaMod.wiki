@@ -19,10 +19,15 @@ Before hitting RUN, under Parameters defined by user, enter:
   * Source depth
   * Hydrophone latitude, longitude, and depth
   * Source frequency(ies)
-* Acousto Elastic Half-Space Properties
-  * Shear Speed (default 150 m/s)
-  * Density (default 1.7 g/cm^3 - Chosen based on the average density of ocean sediments found by [Tenzer and Gladkikh (2014)](https://www.hindawi.com/journals/tswj/2014/823296/)).
-  * Compressional attenuation (default 0.1)
+* Bottom model
+  * Option A: Manual Acousto Elastic Half-Space (AEHS) properties
+    * Shear Speed (default 150 m/s)
+    * Density (default 1.7 g/cm^3 - Chosen based on the average density of ocean sediments found by [Tenzer and Gladkikh (2014)](https://www.hindawi.com/journals/tswj/2014/823296/)).
+    * Compressional attenuation (default 0.1)
+  * Option G: Grain Size
+    * Select sediment data: BST (B) or IMLGS (I)
+  * Option Y: "Algorithm Y" - Use grain size and frequency to determine AEHS properties
+    * Select sediment data: BST (B) or IMLGS (I)
 * Output range and resolution
   * Range of radials you want to model
   * Range resolution
