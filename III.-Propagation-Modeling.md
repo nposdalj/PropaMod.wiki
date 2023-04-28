@@ -22,7 +22,7 @@ Before hitting RUN, under Parameters defined by user, enter:
 * Bottom model
   * Option A: Manual Acousto Elastic Half-Space (AEHS) properties
     * Shear Speed (default 150 m/s)
-    * Density (default 1.7 g/cm^3 - Chosen based on the average density of ocean sediments found by Tenzer and Gladkikh (2014)[^1^](https://www.hindawi.com/journals/tswj/2014/823296/)).
+    * Density (default 1.7 g/cm^3 - Chosen based on the average density of ocean sediments found by Tenzer and Gladkikh (2014)[<sup>1</sup>](https://www.hindawi.com/journals/tswj/2014/823296/)).
     * Compressional attenuation (default 0.1)
   * Option G: Grain Size
     * Select sediment data: BST (B) or IMLGS (I)
