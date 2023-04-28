@@ -19,10 +19,10 @@ Before hitting RUN, under Parameters defined by user, enter:
   * Source depth
   * Hydrophone latitude, longitude, and depth
   * Source frequency(ies)
-* Bottom model
+* Bottom model **(See Section 6 of this page for more information)**
   * Option A: Manual Acousto Elastic Half-Space (AEHS) properties
     * Shear Speed (default 150 m/s)
-    * Density (default 1.7 g/cm^3 - Chosen based on the average density of ocean sediments found by Tenzer and Gladkikh (2014)[<sup>1</sup>](https://www.hindawi.com/journals/tswj/2014/823296/)).
+    * Density (default 1.7 g/cm^3 - Chosen based on the average density of ocean sediments found by Tenzer and Gladkikh (2014)[<sup>1</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references) ).
     * Compressional attenuation (default 0.1)
   * Option G: Grain Size
     * Select sediment data: BST (B) or IMLGS (I)
@@ -64,9 +64,11 @@ bellhop_PropMod.m also calls two functions in the Acoustics Toolbox:
 
 # 5. Troubleshooting
 
-## MATLAB crashes in the middle of generating propagation models
+## MATLAB crashes during model generation
 Sometimes MATLAB may crash while generating large, data-heavy radials. This problem may not arise until the program encounters radials that have deep bathymetry and involve a larger set of data. This can crash MATLAB by overloading the computer's memory.
 To avoid this, consider performing less runs simultaneously on the same machine.
+
+# 6. Configuration of the bottom model
 
 # References
 1. R. Tenzer, V. Gladkikh, "Assessment of Density Variations of Marine Sediments with Ocean and Sediment Depths", The Scientific World Journal, vol. 2014, Article ID 823296, 9 pages, 2014. https://doi.org/10.1155/2014/823296
