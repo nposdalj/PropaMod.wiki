@@ -22,7 +22,7 @@ Before hitting RUN, under Parameters defined by user, enter:
 * Bottom model
   * Option A: Manual Acousto Elastic Half-Space (AEHS) properties
     * Shear Speed (default 150 m/s)
-    * Density (default 1.7 g/cm^3 - Chosen based on the average density of ocean sediments found by [Tenzer and Gladkikh (2014)](https://www.hindawi.com/journals/tswj/2014/823296/)).
+    * Density (default 1.7 g/cm^3 - Chosen based on the average density of ocean sediments found by Tenzer and Gladkikh (2014)[^1^](https://www.hindawi.com/journals/tswj/2014/823296/)).
     * Compressional attenuation (default 0.1)
   * Option G: Grain Size
     * Select sediment data: BST (B) or IMLGS (I)
@@ -66,12 +66,7 @@ bellhop_PropMod.m also calls two functions in the Acoustics Toolbox:
 
 ## MATLAB crashes in the middle of generating propagation models
 Sometimes MATLAB may crash while generating large, data-heavy radials. This problem may not arise until the program encounters radials that have deep bathymetry and involve a larger set of data. This can crash MATLAB by overloading the computer's memory.
+To avoid this, consider performing less runs simultaneously on the same machine.
 
-Fear not! See the instructions for resolving this issue at the end of Section 2 of the script.
-* Run Sections 8-10 *manually* to save your parameter file and the portion of DetSim_Workspace that has been generated thus far.
-* Then, change resumeRun from 0 to 1. Next to resumeRad, enter the radial which the program didn't complete.
-* Hit Run!
-* Completely new run folders will be generated, as well as a new DetSim_Workspace.
-* You will need to combine the two DetSim_Workspaces from the first and second halves manually before you can run pDetSim_constructWS. Do this using `CombineSplitWS.m`. To your final save directory, this script will output a combined workspace with the date of the first run, followed by *F*.
-
-To avoid this problem, consider performing less runs simultaneously on the same machine.
+# References
+1. R. Tenzer, V. Gladkikh, "Assessment of Density Variations of Marine Sediments with Ocean and Sediment Depths", The Scientific World Journal, vol. 2014, Article ID 823296, 9 pages, 2014. https://doi.org/10.1155/2014/823296
