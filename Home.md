@@ -10,6 +10,6 @@ PropaMod is centered on three main steps, each associated with a particular scri
 3. Preparing for detection simulation with `pDetSim_constructWS.m`
 
 The workflow for PropaMod is summarized here:
-![Workflow diagram for PropaMod.](https://github.com/nposdalj/PropaMod/blob/main/PropagationModeling_README_fig2.png)
+![Workflow diagram for PropaMod.](https://github.com/nposdalj/PropaMod/blob/main/PropagationModeling_README_Fig2_revised.png)
 
 White scripts are included in PropaMod; yellow scripts are contained in the Acoustics Toolbox. Blue boxes are file outputs.
