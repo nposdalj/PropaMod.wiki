@@ -1,5 +1,5 @@
 # Model sound propagation: `bellhop_PropMod.m`
-`bellhop_PropMod.m` constructs sound propagation radials around your site using your specified parameters, using BELLHOP. It saves .bty, .env, .shd, and .prt files to an intermediate directory (since BELLHOP cannot export files to Google Drive directly) before moving them to your final export directory, along with a .txt file listing your parameters. Optionally, bellhopDetRange.m also creates radial and polar plots and saves these in the export directory.
+`bellhop_PropMod.m` constructs sound propagation radials around your site using your specified parameters, using the ray-tracing program BELLHOP[<sup>2</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references). It saves .bty, .env, .shd, and .prt files to an intermediate directory (since BELLHOP cannot export files to Google Drive directly) before moving them to your final export directory, along with a .txt file listing your parameters. Optionally, bellhopDetRange.m also creates radial and polar plots and saves these in the export directory.
 
 For more information on BELLHOP itself, please see the program’s [documentation](http://oalib.hlsresearch.com/Rays/HLS-2010-1.pdf).
 
@@ -12,14 +12,16 @@ Before hitting RUN, under Parameters defined by user, enter:
 * Author name and notes (optional)
 * Name of site and region
 * Input and Export paths, including intermediate save directory on your local machine
-  * **NOTE:** The BELLHOP program can only interpret file path names that are 80 characters or less. For BELLHOP to run properly, please ensure the names of your local file paths (including the 15-character file names, frequency folders and run folder) are below this limit.
+  * **NOTE 1:** The BELLHOP program can only interpret file path names that are 80 characters or less. For BELLHOP to run properly, please ensure the names of your local file paths (including the 15-character file names, frequency folders and run folder) are below this limit.
+  * **NOTE 2:** The program cannot save directly to Google Drive. The local intermediate directory is provided if you would like to place the final save directory on Google Drive.
+* Path to your local GEBCO bathymetry netCDF file
 * SSP Type (Mean, Maximum, or Minimum)
 * Source and hydrophone configuration
   * Source level
   * Source depth
   * Hydrophone latitude, longitude, and depth
   * Source frequency(ies)
-* Bottom model **(See Section 5 of this page for more information)**
+* Bottom model _**(See Section 5 of this page for more information)**_
   * Option A: Manual Acousto Elastic Half-Space (AEHS) properties
     * Shear Speed (default 150 m/s)
     * Density (default 1.7 g/cm<sup>3</sup>).
@@ -70,7 +72,7 @@ BELLHOP is capable of accounting for the interaction of propagating sound with t
 
 When modeling the sea floor as an acousto-elastic halfspace, BELLHOP requires multiple inputs: the speed and attenuation, as well as the shear speed and shear attenuation, of propagating sound in the medium; and the density of the medium.
 
-For Option A in `bellhop_PropMod.m`, the user must enter values for shear speed, density, and attenuation (as recommended defaults, we include 150 m/s, 1.7 g/cm<sup>3</sup>, and 0.1, respectively). This default denisty is chosen based on the average density of ocean sediments found by Tenzer and Gladkikh (2014)[<sup>1</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references). `bellhop_PropMod.m` automatically sets the sound speed in the sediment as equal to the SSP sound speed value at the sea floor at the site. `bellhop_PropMod.m` does not input shear attenuation to BELLHOP.
+For Option A in `bellhop_PropMod.m`, the user must enter values for shear speed, density, and attenuation (as recommended defaults, we include 150 m/s, 1.7 g/cm<sup>3</sup>, and 0.1, respectively). This default denisty is chosen based on the average density of ocean sediments found by Tenzer and Gladkikh[<sup>1</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references). `bellhop_PropMod.m` automatically sets the sound speed in the sediment as equal to the SSP sound speed value at the sea floor at the site. `bellhop_PropMod.m` does not input shear attenuation to BELLHOP.
 
 When using Option A, the same set of values is used for the acoustic properties all radials.
 
@@ -84,9 +86,17 @@ Unlike with Option A, under Option G, the values of acoustic properties can vary
 
 Option Y is nearly identical to Option G, but assigns different values for the shear speed. For Option Y, the approximate depth of the sediment must be provided. After the grain size is determined for each radial, the function `hamilton_aehs.m` assigns the same speed and attenuation, shear attenuation, and density which BELLHOP would assign for each grain size.
 
-`hamilton_aehs.m` assigns shear speeds using the methods of Hamilton (1976)[<sup>2</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references). For "Sand-type" sediments (phi grain sizes -1 to 4), shear speeds are assigned using the equation _c<sub>s</sub> = 128d<sup>0.28</sup>_, where c<sub>s</sub> is the shear speed and d is the depth of the surficial sediment. For "clay-type" sediments (phi grain sizes 7 to 9), shear speeds are assigned using the equation _c<sub>s</sub> = 116 + 4.65d_.
+`hamilton_aehs.m` assigns shear speeds using the methods of Hamilton[<sup>2</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references). For "Sand-type" sediments (phi grain sizes -1 to 4), shear speeds are assigned using the equation _c<sub>s</sub> = 128d<sup>0.28</sup>_, where c<sub>s</sub> is the shear speed and d is the depth of the surficial sediment. For "clay-type" sediments (phi grain sizes 7 to 9), shear speeds are assigned using the equation _c<sub>s</sub> = 116 + 4.65d_.
 
 ## Grain Size Data for Options G and Y
+
+For grain size-based bottom model options (G or Y), the user must additionally select a sediment dataset.
+
+**BST (B).** The Bottom Sediment Type (BST) database is a global (real or simulated?) grid of sediment type data, with a general resolution of 5'. The database has higher resolution (every 6") data available in select regions, and by default, `getGrainSize.m` uses this high-resolution dataset when possible. In the user-defined parameters, the user may select to only use low-resolution data and ignore high-resolution data, if desired.
+
+Among other classifications (? best/accurate wording?), the BST data encodes sediment types according to the High Frequency Environmental Acoustics (HFEVA) classification, which includes 23 grain sizes numbered 1-23. `getGrainSize.m` extracts these numeric codes and replaces them with the phi grain size associated with each sediment, as detailed by the APL-UW in Section IV, Table 2 (is this the original/best reference?).
+
+**Sediment Option I: IMLGS.** This dataset was acquired from the [Index to Marine and Lacustrine Geological Samples](https://www.ngdc.noaa.gov/mgg/curator/) and includes data from sediment samples obtained from coring. For select (most?) samples, the IMLGS data (an Excel spreadsheet) includes an assigned sediment type. Since these sediment names are not the same as those used by the HFEVA system, a rough system was developed to translate the IMLGS sediment types to the HFEVA classification. Other resources (Wentworth's (1922) grain size classification, as well as Colleen MacDonald's thesis) were used to assist in developing this translation. `getGrainSize.m` calls the function `imlgs2hfeva_WAT.m` to apply the translation.
 
 # 6. Troubleshooting
 
@@ -95,6 +105,6 @@ Sometimes MATLAB may crash while generating large, data-heavy radials. This prob
 To avoid this, consider performing less runs simultaneously on the same machine.
 
 # References
-1. R. Tenzer, V. Gladkikh, "Assessment of Density Variations of Marine Sediments with Ocean and Sediment Depths", The Scientific World Journal, vol. 2014, Article ID 823296, 9 pages, 2014. https://doi.org/10.1155/2014/823296
-
-2. Hamilton 1976
+1. Porter, M. B., 2011.
+2. Tenzer, R., and V. Gladkikh. “Assessment of Density Variations of Marine Sediments with Ocean and Sediment Depths.” The Scientific World Journal, vol. 2014, 2014, pp. 823296–99, https://doi.org/10.1155/2014/823296.
+3. Hamilton E. W., 1976.
