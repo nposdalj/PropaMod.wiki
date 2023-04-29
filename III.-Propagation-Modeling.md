@@ -1,11 +1,10 @@
 # Model sound propagation: `bellhop_PropMod.m`
-`bellhop_PropMod.m` constructs sound propagation radials around your site using your specified parameters, using the ray-tracing program BELLHOP[<sup>2</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references). It saves .bty, .env, .shd, and .prt files to an intermediate directory (since BELLHOP cannot export files to Google Drive directly) before moving them to your final export directory, along with a .txt file listing your parameters. Optionally, bellhopDetRange.m also creates radial and polar plots and saves these in the export directory.
-
-For more information on BELLHOP itself, please see the program’s [documentation](http://oalib.hlsresearch.com/Rays/HLS-2010-1.pdf).
+`bellhop_PropMod.m` constructs sound propagation radials around your site using your specified parameters, using the ray-tracing program BELLHOP[<sup>1</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references). It saves .bty, .env, .shd, and .prt files to an intermediate directory (since BELLHOP cannot export files to Google Drive directly) before moving them to your final export directory, along with a .txt file listing your parameters. Optionally, bellhopDetRange.m also creates radial and polar plots and saves these in the export directory.
 
 # 1. Required data
-* Bathymetry data (under the Bathymetry subdirectory, as a text file titled "bathy.txt")
+* GEBCO bathymetry data
 * Your sound speed profile for the site generated with `plotSSP.m`.
+* Sediment data (if using Bottom Model options G or Y)
 
 # 2. User input
 Before hitting RUN, under Parameters defined by user, enter:
@@ -54,7 +53,7 @@ In the intermediate and save directories, this folder contains subfolders for ea
 
 Under the plot directory, this folder contains plots of the received level for each radial, as well as polar plots for the region at the depths requested by the user.
 
-For each frequency, bellhop_PropMod.m also saves a .mat file containing certain values required for animal detection simulation.
+For each frequency, bellhop_PropMod.m also saves a .mat file containing the variables required for animal detection simulation.
 
 # 4. Related Scripts
 bellhop_PropMod.m calls two functions in the PropagationModeling repository:
@@ -68,7 +67,7 @@ bellhop_PropMod.m also calls two functions in the Acoustics Toolbox:
 # 5. Configuration of the bottom model
 BELLHOP is capable of accounting for the interaction of propagating sound with the sediment on the sea floor. We provide two methods for modeling the sea floor in the context of sound propagation:
 
-## Option "A": Model the sea floor as an acousto-elastic halfspace.
+## 5.1 Option "A": Model the sea floor as an acousto-elastic halfspace.
 
 When modeling the sea floor as an acousto-elastic halfspace, BELLHOP requires multiple inputs: the speed and attenuation, as well as the shear speed and shear attenuation, of propagating sound in the medium; and the density of the medium.
 
@@ -76,19 +75,19 @@ For Option A in `bellhop_PropMod.m`, the user must enter values for shear speed,
 
 When using Option A, the same set of values is used for the acoustic properties all radials.
 
-## Option "G": Model the sea floor using grain size.
+## 5.2 Option "G": Model the sea floor using grain size.
 
 BELLHOP is also capable of calculating the acoustic properties of the sea floor using grain size. When using Option G, `bellhop_PropMod.m` calls another function, `getGrainSize.m`. `getGrainSize.m` references ocean floor sediment data (the dataset is selected by the user) to assign a sediment grain size (on the phi scale) to each individual radial. `bellhop_PropMod.m` enters these grain sizes into BELLHOP, which automatically calculates an associated speed and attenuation, shear speed and shear attenuation, and density for the bottom.
 
 Unlike with Option A, under Option G, the values of acoustic properties can vary by radial if `getGrainSize.m` doesn't assign the same grain size to every radial.
 
-## Option "Y": Model the sea floor using grain size, but calculate shear speed separately.
+## 5.3 Option "Y": Model the sea floor using grain size, but calculate shear speed separately.
 
 Option Y is nearly identical to Option G, but assigns different values for the shear speed. For Option Y, the approximate depth of the sediment must be provided. After the grain size is determined for each radial, the function `hamilton_aehs.m` assigns the same speed and attenuation, shear attenuation, and density which BELLHOP would assign for each grain size.
 
-`hamilton_aehs.m` assigns shear speeds using the methods of Hamilton[<sup>2</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references). For "Sand-type" sediments (phi grain sizes -1 to 4), shear speeds are assigned using the equation _c<sub>s</sub> = 128d<sup>0.28</sup>_, where c<sub>s</sub> is the shear speed and d is the depth of the surficial sediment. For "clay-type" sediments (phi grain sizes 7 to 9), shear speeds are assigned using the equation _c<sub>s</sub> = 116 + 4.65d_.
+`hamilton_aehs.m` assigns shear speeds using the methods of Hamilton[<sup>3</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references). For "Sand-type" sediments (phi grain sizes -1 to 4), shear speeds are assigned using the equation _c<sub>s</sub> = 128d<sup>0.28</sup>_, where c<sub>s</sub> is the shear speed and d is the depth of the surficial sediment. For "clay-type" sediments (phi grain sizes 7 to 9), shear speeds are assigned using the equation _c<sub>s</sub> = 116 + 4.65d_.
 
-## Grain Size Data for Options G and Y
+## 5.4 Grain Size Data for Options G and Y
 
 For grain size-based bottom model options (G or Y), the user must additionally select a sediment dataset.
 
@@ -105,6 +104,6 @@ Sometimes MATLAB may crash while generating large, data-heavy radials. This prob
 To avoid this, consider performing less runs simultaneously on the same machine.
 
 # References
-1. Porter, M. B., 2011.
+1. Porter, M. B., 2011. Documentation: http://oalib.hlsresearch.com/Rays/HLS-2010-1.pdf
 2. Tenzer, R., and V. Gladkikh. “Assessment of Density Variations of Marine Sediments with Ocean and Sediment Depths.” The Scientific World Journal, vol. 2014, 2014, pp. 823296–99, https://doi.org/10.1155/2014/823296.
 3. Hamilton E. W., 1976.
