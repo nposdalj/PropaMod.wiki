@@ -1,2 +1,0 @@
-# Prepare for detection simulation: `pDetSim_constructWS.m`
-A few lines in `bellhopDetRange.m` serve to package information for animal detection simulation. `pDetSim_constructWS.m` completes this process.
