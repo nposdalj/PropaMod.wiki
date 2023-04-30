@@ -85,17 +85,21 @@ Unlike with Option A, under Option G, the values of acoustic properties can vary
 
 Option Y is nearly identical to Option G, but assigns different values for the shear speed. For Option Y, the approximate depth of the sediment must be provided. After the grain size is determined for each radial, the function `hamilton_aehs.m` assigns the same speed and attenuation, shear attenuation, and density which BELLHOP would assign for each grain size.
 
-`hamilton_aehs.m` assigns shear speeds using the methods of Hamilton[<sup>3</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references). For "Sand-type" sediments (phi grain sizes -1 to 4), shear speeds are assigned using the equation _c<sub>s</sub> = 128d<sup>0.28</sup>_, where c<sub>s</sub> is the shear speed and d is the depth of the surficial sediment. For "clay-type" sediments (phi grain sizes 7 to 9), shear speeds are assigned using the equation _c<sub>s</sub> = 116 + 4.65d_.
+`hamilton_aehs.m` assigns shear speeds using the methods of Hamilton[<sup>3</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references). For "Sand-type" sediments (phi grain sizes -1 to 4), shear speeds are assigned using **Equation 1**, where _c<sub>s</sub>_ is the shear speed and _d_ is the depth of the surficial sediment. For "clay-type" sediments (phi grain sizes 7 to 9), shear speeds are assigned using **Equation 2**.
+
+**(1)**  _c<sub>s</sub> = 128d<sup>0.28</sup>_
+
+**(2)** _c<sub>s</sub> = 116 + 4.65d_
 
 ## 5.4 Grain Size Data for Options G and Y
 
 For grain size-based bottom model options (G or Y), the user must additionally select a sediment dataset.
 
-**BST (B).** The Bottom Sediment Type (BST) database is a global (real or simulated?) grid of sediment type data, with a general resolution of 5'. The database has higher resolution (every 6") data available in select regions, and by default, `getGrainSize.m` uses this high-resolution dataset when possible. In the user-defined parameters, the user may select to only use low-resolution data and ignore high-resolution data, if desired.
+**BST (B).** The Bottom Sediment Type (BST) database is a global (real or simulated?) grid of sediment type data, with a general resolution of 5'. The database has higher resolution (6") data available in select regions, and by default, `getGrainSize.m` uses this high-resolution dataset when possible. In the user-defined parameters, the user may select to only use low-resolution data and ignore high-resolution data, if desired.
 
 Among other classifications (? best/accurate wording?), the BST data encodes sediment types according to the High Frequency Environmental Acoustics (HFEVA) classification, which includes 23 grain sizes numbered 1-23. `getGrainSize.m` extracts these numeric codes and replaces them with the phi grain size associated with each sediment, as detailed by the APL-UW in Section IV, Table 2 (is this the original/best reference?).
 
-**Sediment Option I: IMLGS.** This dataset was acquired from the [Index to Marine and Lacustrine Geological Samples](https://www.ngdc.noaa.gov/mgg/curator/) and includes data from sediment samples obtained from coring. For select (most?) samples, the IMLGS data (an Excel spreadsheet) includes an assigned sediment type. Since these sediment names are not the same as those used by the HFEVA system, a rough system was developed to translate the IMLGS sediment types to the HFEVA classification. Other resources (Wentworth's (1922) grain size classification, as well as Colleen MacDonald's thesis) were used to assist in developing this translation. `getGrainSize.m` calls the function `imlgs2hfeva_WAT.m` to apply the translation.
+**Sediment Option I: IMLGS.** This dataset was acquired from the [Index to Marine and Lacustrine Geological Samples](https://www.ngdc.noaa.gov/mgg/curator/) and includes data from sediment samples obtained from coring. For select (most?) samples, the IMLGS data (an Excel spreadsheet) includes an assigned sediment type. Since these sediment names are not the same as those used by the HFEVA system, a rough system was developed to translate the IMLGS sediment types to the HFEVA classification. Other resources (the grain size classification developed by Wentworth[<sup>4</sup>](https://github.com/nposdalj/PropaMod/wiki/III.-Propagation-Modeling#references), as well as Colleen MacDonald's thesis) were used to assist in developing this translation. `getGrainSize.m` calls the function `imlgs2hfeva_WAT.m` to apply the translation.
 
 # 6. Troubleshooting
 
@@ -106,4 +110,5 @@ To avoid this, consider performing less runs simultaneously on the same machine.
 # References
 1. Porter, M. B., 2011. Documentation: http://oalib.hlsresearch.com/Rays/HLS-2010-1.pdf
 2. Tenzer, R., and V. Gladkikh. “Assessment of Density Variations of Marine Sediments with Ocean and Sediment Depths.” The Scientific World Journal, vol. 2014, 2014, pp. 823296–99, https://doi.org/10.1155/2014/823296.
-3. Hamilton E. W., 1976.
+3. Hamilton, E. L. “Shear-Wave Velocity Versus Depth in Marine Sediments; a Review.” Geophysics, vol. 41, no. 5, 1976, pp. 985–96, https://doi.org/10.1190/1.1440676.
+4. Wentworth, Chester K. “A Scale of Grade and Class Terms for Clastic Sediments.” The Journal of Geology, vol. 30, no. 5, 1922, pp. 377–92, https://doi.org/10.1086/622910.
