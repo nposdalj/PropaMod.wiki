@@ -57,6 +57,7 @@ For each frequency, bellhop_PropMod.m also saves a .mat file containing the vari
 
 # 4. Related Scripts
 bellhop_PropMod.m calls two functions in the PropagationModeling repository:
+* `loadBTY.m`: Obtains region of GEBCO bathymetry data relevant for the site
 * `makeBTY.m`: Generates the bathymetry (.bty) file for each radial.
 * `makeEnv.m`: Generates the environment (.env) file for each radial.
 
