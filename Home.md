@@ -6,7 +6,7 @@ The PropaMod repository contains tools for modeling sound propagation for the pu
 
 PropaMod is consists of two overarching steps, each associated with a central script. The user must enter their desired parameters in each.
 1. Creating sound speed profiles with `makeSSP.m`
-2. Modeling sound propagation with `bellhop_PropMod.m`
+2. Modeling sound propagation with `bellhop_PropMod.m`, using the ray-tracing program BELLHOP[<sup>1</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References).
 
 The workflow for PropaMod is summarized here:
 ![Workflow diagram for PropaMod.](https://github.com/nposdalj/PropaMod/blob/main/PropagationModeling_README_Figure2.png)
