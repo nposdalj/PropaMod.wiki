@@ -16,19 +16,7 @@ BELLHOP is capable of calculating the acoustic properties of the sea floor using
 
 Unlike with Option A, under Option G, the values of acoustic properties can vary by radial if `getGrainSize.m` doesn't assign the same grain size to every radial.
 
-## 2.1. Grain size selection
-
-For grain size-based bottom model options (G or Y), the program `getGrainSize.m` selects grain sizes for the radials as follows.
-
-Every sediment point (grid points from BST, or coring data from IMLGS) is assigned a weight according to its proximity to the site. The weight is calculated according to the equation W = 1 - (0.75r / R), where W is the weight value, r is the distance of the sediment point from the site (in km), and R is the chosen propagation modeling radius (in km).
-
-Subsequently, the following is completed per radial:
-
-For every point along the radial (the count and spacing of these points is determined by the range resolution entered in `bellhop_PropMod.m`), the distance away, grain size, and weight of the closest sediment data point to that point on the radial is logged. An adjusted weight value is calculated with the equation W<sub>A</sub> = W - (0.75d / R), where W<sub>A</sub> is the adjusted weight, W is the sediment point's weight value, d is the distance from the sediment point to this point on the radial (in km), and R is the chosen propagation modeling radius (in km).
-
-Finally, for the entire radial, all the unique grain sizes selected for its points are identified. For each unique grain size, the corresponding adjusted weights are totalled to get that grain size's "score" for the radial. The grain size with the maximum score is selected and output as the grain size of the radial.
-
-# 3. Option "Y": Model the sea floor using grain size, but calculate shear speed separately.
+# 3. Option Y
 
 Like Option G, Option Y models the sea floor using grain size; however, Option Y assigns different values for the shear speed. For Option Y, the approximate depth of the sediment must be provided. After the grain size is determined for each radial, the function `hamilton_aehs.m` assigns the same speed and attenuation, shear attenuation, and density which BELLHOP would assign for each grain size.
 
@@ -47,3 +35,15 @@ For grain size-based bottom model options (G or Y), the user must additionally s
 Among other classifications (? best/accurate wording?), the BST data encodes sediment types according to the High Frequency Environmental Acoustics (HFEVA) classification, which includes 23 grain sizes numbered 1-23. `getGrainSize.m` extracts these numeric codes and replaces them with the phi grain size associated with each sediment, as detailed by the APL-UW in Section IV, Table 2 (is this the original/best reference?).
 
 **Sediment Option I: IMLGS.** This dataset was acquired from the [Index to Marine and Lacustrine Geological Samples](https://www.ngdc.noaa.gov/mgg/curator/) and includes data from sediment samples obtained from coring. For select (most?) samples, the IMLGS data (an Excel spreadsheet) includes an assigned sediment type. Since these sediment names are not the same as those used by the HFEVA system, a rough system was developed to translate the IMLGS sediment types to the HFEVA classification. Other resources (the grain size classification developed by Wentworth[<sup>4</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References), as well as Colleen MacDonald's thesis) were used to assist in developing this translation. `getGrainSize.m` calls the function `imlgs2hfeva_WAT.m` to apply the translation.
+
+# 5. Grain size selection
+
+For grain size-based bottom model options (G or Y), the program `getGrainSize.m` selects grain sizes for the radials using the following procedure, developed originally for this project.
+
+Every sediment point (grid points from BST, or coring data from IMLGS) is assigned a weight according to its proximity to the site. The weight is calculated according to the equation W = 1 - (0.75r / R), where W is the weight value, r is the distance of the sediment point from the site (in km), and R is the chosen propagation modeling radius (in km).
+
+Subsequently, the following is completed per radial:
+
+For every point along the radial (the count and spacing of these points is determined by the range resolution entered in `bellhop_PropMod.m`), the distance away, grain size, and weight of the closest sediment data point to that point on the radial is logged. An adjusted weight value is calculated with the equation W<sub>A</sub> = W - (0.75d / R), where W<sub>A</sub> is the adjusted weight, W is the sediment point's weight value, d is the distance from the sediment point to this point on the radial (in km), and R is the chosen propagation modeling radius (in km).
+
+Finally, for the entire radial, all the unique grain sizes selected for its points are identified. For each unique grain size, the corresponding adjusted weights are totalled to get that grain size's "score" for the radial. The grain size with the maximum score is selected and output as the grain size of the radial.
