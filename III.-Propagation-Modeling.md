@@ -1,4 +1,5 @@
-# Model sound propagation: `bellhop_PropMod.m`
+`bellhop_PropMod.m` is the script used for generating sound propagation models.
+
 `bellhop_PropMod.m` constructs sound propagation radials around your site using your specified parameters, using the ray-tracing program BELLHOP[<sup>1</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References). It saves .bty, .env, .shd, and .prt files to an intermediate directory (since BELLHOP cannot export files to Google Drive directly) before moving them to your final export directory, along with a .txt file listing your parameters. Optionally, bellhopDetRange.m also creates radial and polar plots and saves these in the export directory.
 
 # 1. Required data
