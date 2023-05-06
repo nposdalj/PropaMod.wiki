@@ -9,6 +9,6 @@ PropaMod is consists of two overarching steps, each associated with a central sc
 2. Modeling sound propagation with `bellhop_PropMod.m`
 
 The workflow for PropaMod is summarized here:
-![Workflow diagram for PropaMod.](https://github.com/nposdalj/PropaMod/blob/main/PropagationModeling_README_fig2_revised.png)
+![Workflow diagram for PropaMod.](https://github.com/nposdalj/PropaMod/blob/main/PropagationModeling_README_Figure2.png)
 
 User-operated scripts (bold, color border) contain sections which must be edited by the user; other white scripts are functions called by the user-operated scripts. Yellow scripts are contained in the Acoustics Toolbox. Red scripts are called are called only when using sediment data. Blue boxes are function outputs.
