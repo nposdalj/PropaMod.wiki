@@ -1,6 +1,6 @@
 `makeSSP.m` is responsible for calculating the sound speed profile at each study site.
 The script calls the function `hycom_sampleMonths.m`, which samples ocean state data.
-* hycom_sampleMonths.m is based on the script `ext_hycom_gofs_3_1.m`, which was created by Dr. Ganesh Gopalakrishnan to download HYCOM ocean state data as .mat files for a given region. `ext_hycom_gofs_93_0.m`, a function called by hycom_sampleMonths.m, was also created by Dr. Gopalakrishnan for the same purpose.
+* hycom_sampleMonths.m is based on the script `ext_hycom_gofs_3_1.m`, which was created by Dr. Ganesh Gopalakrishnan to download HYCOM ocean state data as .mat files for a given region. `ext_hycom_gofs_93_0.m`, a function called by 'hycom_sampleMonths.m', was also created by Dr. Gopalakrishnan for the same purpose.
 
 # 1. Required data
 * Create a local folder on your device where HYCOM data can be downloaded.
