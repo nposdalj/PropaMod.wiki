@@ -47,5 +47,5 @@ After all the monthly SSPs have been generated for the requested time period, th
 # 5. Related scripts
 * `makeSSP.m` calls the function `hycom_sampleMonths.m` to download HYCOM ocean state data.
   * In turn, hycom_sampleMonths.m calls `ext_hycom_gofs_93_0.m` to download the data.
-* `makeSSP.m` calls the function `salt_water_c.m` to calculate sound speed using water temperature, salinity, and depth.
-* `makeSSP.m` calls the function `inpaint_nans.m` to extrapolate theoretical sound speed below the bathymetry, using existing data points at that depth.
+* `makeSSP.m` calls the function `salt_water_c.m`[<sup>2</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References) to calculate sound speed using water temperature, salinity, and depth.
+* `makeSSP.m` calls the function `inpaint_nans.m`[<sup>3</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References) to extrapolate theoretical sound speed below the bathymetry, using existing data points at that depth.
