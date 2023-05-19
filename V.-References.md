@@ -1,4 +1,3 @@
-# References
 1. Porter, M. B., 2011. Documentation: http://oalib.hlsresearch.com/Rays/HLS-2010-1.pdf
 2. Sergei Koptenko (2023). Sound Speed in Sea Water (https://www.mathworks.com/matlabcentral/fileexchange/4940-sound-speed-in-sea-water), MATLAB Central File Exchange. Retrieved May 19, 2023.
 3. Mackenzie, K. V. (1981). Nine-term equation for sound speed in the oceans. The Journal of the Acoustical Society of America, 70(3), 807-812. https://doi.org/10.1121/1.386920
