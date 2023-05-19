@@ -1,8 +1,7 @@
-Accurately predicting the propagation of sound through the ocean requires an understanding of how propagating sound interacts with the sea floor. BELLHOP's ray-tracing algorithm is capable of accounting for the influence of the ocean bottom. We provide three methods for modeling the sea floor in the context of sound propagation:
-* **Method A:** Model the sea floor as an acousto-elastic halfspace.
-* **Method G:** Mackenzie, K. V. (1981). Nine-term equation for sound speed in the oceans. The Journal of the Acoustical Society of America, 70(3), 807-812. https://doi.org/10.1121/1.386920
-Model the sea floor using grain size.
-* **Method Y:** Model the sea floor using grain size; calculate shear speed by a separate method.
+Accurately predicting the propagation of sound through the ocean requires an understanding of how propagating sound interacts with the sea floor. BELLHOP's ray-tracing algorithm is capable of accounting for the influence of the ocean bottom by modeling the sea floor as an acousto-elastic halfspace (abbreviated henceforth as AEHS). We provide three methods for modeling the sea floor in the context of sound propagation:
+* **Method A:** The user enter AEHS parameters manually.
+* **Method G:** The AEHS parameters are calculated using grain size
+* **Method Y:** Most of the AEHS parameters are calculated using grain size, while shear speed is calculated by a separate method.
 
 Methods G and Y additionally require the user to select a sediment dataset.
 
@@ -11,7 +10,7 @@ Methods G and Y additionally require the user to select a sediment dataset.
 
 Method A models the sea floor as an acousto-elastic halfspace. For this method, BELLHOP requires multiple inputs: the speed and attenuation, as well as the shear speed and shear attenuation, of propagating sound in the medium; and the density of the medium.
 
-For Method A, the user must enter values for shear speed, density, and attenuation (as recommended defaults, we include 150 m/s, 1.7 g/cm<sup>3</sup>, and 0.1, respectively). This default density is chosen based on the average density of ocean sediments found by Tenzer and Gladkikh[<sup>5</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References). `bellhop_PropMod.m` automatically sets the sound speed in the sediment as equal to the SSP sound speed value at the sea floor at the site. `bellhop_PropMod.m` does not input shear attenuation to BELLHOP. The same parameters will be used for the acoustic properties of all radials.
+For Method A, the user must enter values for shear speed, density, and attenuation (as recommended defaults, we include 150 m/s, 1.7 g/cm<sup>3</sup>, and 0.1, respectively). This default density is chosen based on the average density of ocean sediments found by Tenzer and Gladkikh[<sup>4</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References). `bellhop_PropMod.m` automatically sets the sound speed in the sediment as equal to the SSP sound speed value at the sea floor at the site. `bellhop_PropMod.m` does not input shear attenuation to BELLHOP. The same parameters will be used for the acoustic properties of all radials.
 
 ## Method G
 
@@ -21,7 +20,7 @@ BELLHOP is capable of calculating the acoustic properties of the sea floor using
 
 Like Method G, Method Y models the sea floor using grain size; however, Method Y assigns different values for the shear speed. For Method Y, the approximate depth of the sediment must be provided. After the grain size is determined for each radial, the function `hamilton_aehs.m` assigns the same speed and attenuation, shear attenuation, and density that BELLHOP would assign for each grain size.
 
-`hamilton_aehs.m` assigns shear speeds using the methods of Hamilton[<sup>6</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References). For "Sand-type" sediments (phi grain sizes -1 to 4), shear speeds are assigned using **Equation 1**, where _c<sub>s</sub>_ is the shear speed and _d_ is the depth of the surficial sediment. For "clay-type" sediments (phi grain sizes 7 to 9), shear speeds are assigned using **Equation 2**.
+`hamilton_aehs.m` assigns shear speeds using the methods of Hamilton[<sup>5</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References). For "Sand-type" sediments (phi grain sizes -1 to 4), shear speeds are assigned using **Equation 1**, where _c<sub>s</sub>_ is the shear speed and _d_ is the depth of the surficial sediment. For "clay-type" sediments (phi grain sizes 7 to 9), shear speeds are assigned using **Equation 2**.
 
 **(1)**  _c<sub>s</sub> = 128d<sup>0.28</sup>_
 
@@ -35,14 +34,14 @@ For grain size-based bottom model methods (G or Y), the user must additionally s
 
 The Bottom Sediment Type (BST) database features a grid of sediment-type data, with near-global coverage and a general resolution of 5'. The database has higher resolution (6") data available in select regions. By default, `getGrainSize.m` uses this high-resolution data when possible; however, in the user-defined parameters, the user can select to only use the low-resolution data.
 
-The BST data encodes sediment types according to multiple categorization systems, including the High Frequency Environmental Acoustics (HFEVA) model published by the Applied Physics Laboratory at the University of Washington[<sup>7</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References). The HFEVA model's 23 grain types are encoded in the BST as numbers 1-23; `getGrainSize.m` extracts these numeric codes and replaces them with the phi grain size associated with each sediment, as detailed by the APL-UW. The table below concisely lists the HFEVA sediment types alongside their grain sizes detailed by the APL-UW in Section IV, Table 2[<sup>7</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References) and the numeric codes used by the BST (see Table B-4 of the database's documentation).
+The BST data encodes sediment types according to multiple categorization systems, including the High Frequency Environmental Acoustics (HFEVA) model published by the Applied Physics Laboratory at the University of Washington[<sup>6</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References). The HFEVA model's 23 grain types are encoded in the BST as numbers 1-23; `getGrainSize.m` extracts these numeric codes and replaces them with the phi grain size associated with each sediment, as detailed by the APL-UW. The table below concisely lists the HFEVA sediment types alongside their grain sizes detailed by the APL-UW in Section IV, Table 2[<sup>6</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References) and the numeric codes used by the BST (see Table B-4 of the database's documentation).
 
 <img src=https://github.com/nposdalj/PropaMod/blob/main/PropagationModeling_GrainSizeTable.png width="350" />
 
 
 ## IMLGS (I)
 
-This dataset was acquired from the [Index to Marine and Lacustrine Geological Samples](https://www.ngdc.noaa.gov/mgg/curator/) and includes data from sediment samples obtained from coring. For select (most?) samples, the IMLGS data (an Excel spreadsheet) includes an assigned sediment type. Since these sediment names are not the same as those used by the HFEVA system, a rough system was developed to translate the IMLGS sediment types to the HFEVA classification. Other resources (the grain size classification developed by Wentworth[<sup>8</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References), as well as Colleen MacDonald's thesis) were used to assist in developing this translation. `getGrainSize.m` calls the function `imlgs2hfeva_WAT.m` to apply the translation.
+This dataset was acquired from the [Index to Marine and Lacustrine Geological Samples](https://www.ngdc.noaa.gov/mgg/curator/) and includes data from sediment samples obtained from coring. For select (most?) samples, the IMLGS data (an Excel spreadsheet) includes an assigned sediment type. Since these sediment names are not the same as those used by the HFEVA system, a rough system was developed to translate the IMLGS sediment types to the HFEVA classification. Other resources (the grain size classification developed by Wentworth[<sup>7</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References), as well as Colleen MacDonald's thesis) were used to assist in developing this translation. `getGrainSize.m` calls the function `imlgs2hfeva_WAT.m` to apply the translation.
 
 # 5. Grain size selection
 
