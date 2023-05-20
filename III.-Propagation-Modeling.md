@@ -41,7 +41,6 @@ Before hitting RUN, under Parameters defined by user, enter:
   * Minimum received level to plot
   * Received level colorbar maximum
   * Specify minimum depth, maximum depth, and step for polar plots
-* Special conditions, if a previous run crashed midway and you need to start in the middle
 
 # 3. Output
 Every time `bellhop_PropMod.m` is run, it creates new folders (with a name in the format YYMMDDx, where x is one letter of the alphabet) under the intermediate, save, and plot directories.
