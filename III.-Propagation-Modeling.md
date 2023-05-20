@@ -1,6 +1,6 @@
 `bellhop_PropMod.m` is the script used for generating sound propagation models.
 
-`bellhop_PropMod.m` constructs sound propagation radials around your site using your specified parameters, using the ray-tracing program BELLHOP[<sup>1</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References). It saves .bty, .env, .shd, and .prt files to an intermediate directory (since BELLHOP cannot export files to Google Drive directly) before moving them to your final export directory, along with a .txt file listing your parameters. Optionally, bellhopDetRange.m also creates radial and polar plots and saves these in the export directory.
+`bellhop_PropMod.m` constructs sound propagation radials around your site using your specified parameters, using the ray-tracing program BELLHOP[<sup>1</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References). It saves .bty, .env, .shd, and .prt files to an intermediate directory (since BELLHOP cannot export files to Google Drive via File Stream directly) before moving them to your final export directory, along with a .txt file listing your parameters. Optionally, bellhopDetRange.m also creates radial and polar plots and saves these in the export directory.
 
 # 1. Required data
 * GEBCO bathymetry data
@@ -13,7 +13,7 @@ Before hitting RUN, under Parameters defined by user, enter:
 * Name of site and region
 * Input and Export paths, including intermediate save directory on your local machine
   * **NOTE 1:** The BELLHOP program can only interpret file path names that are 80 characters or less. For BELLHOP to run properly, please ensure the names of your local file paths (including the 15-character file names, frequency folders and run folder) are below this limit.
-  * **NOTE 2:** The program cannot save directly to Google Drive. The local intermediate directory is provided if you would like to place the final save directory on Google Drive.
+  * **NOTE 2:** The program cannot save directly to Google Drive via File Stream. The local intermediate directory is provided if you would like to place the final save directory on Google Drive.
 * Path to your local GEBCO bathymetry netCDF file
 * SSP Type (Mean, Maximum, or Minimum)
 * Source and hydrophone configuration
