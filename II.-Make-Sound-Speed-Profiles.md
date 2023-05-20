@@ -29,10 +29,10 @@ Sound speed in the ocean can vary with seasonal changes in water temperature and
 The next script, `bellhop_PropMod.m`, will provide options to run propagation modeling for the average sound speed, the maximum month, or the minimum month.
 
 # 4. How `makeSSP.m` works
-## Step 1: Download environmental data
+## Download environmental data
 `makeSSP.m` calls `hycom_sampleMonths.m` to sample HYCOM data for the north Western Atlantic (WAT) region for each month in the time period specified. For each month, `hycom_sampleMonths.m` attempts to obtain noon and midnight data from the first day in the month which has both. This is done to space monthly samples as evenly as possible, while accounting for time gaps in HYCOM’s data. The first day of the month is attempted, then the second and the third. If the third day lacks noon and/or midnight data, the month is excluded from the data. For each successful month, `hycom_sampleMonths.m` outputs two .mat files (midnight and noon data) named with the format **YYYYMMDD**T**HHMMSS**.
 
-## Step 2: Make SSPs
+## Make SSPs
 For each month, the corresponding midnight and noon HYCOM samples are loaded, and their values for temperature and salinity are averaged. From the average environmental data, a 3-dimensional matrix of sound speeds is calculated for the region using `salt_water_c.m`[<sup>2</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References). This matrix includes 40 depth levels. The function `inpaint_nans.m`[<sup>3</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References) is called on each depth level (independently of the others) to fill in any missing sound speed values via extrapolation from the nearest points that do have data***.
 
 The code interpolates the sound speed values at each depth level to the coordinates of the study sites, generating site-specific sound speed profiles (SSPs) for the given month.
