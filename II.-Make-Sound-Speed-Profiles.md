@@ -2,8 +2,6 @@
 The script calls the function `hycom_sampleMonths.m`, which samples ocean state data.
 * hycom_sampleMonths.m is based on the script `ext_hycom_gofs_3_1.m`, which was created by Dr. Ganesh Gopalakrishnan to download HYCOM ocean state data as .mat files for a given region. `ext_hycom_gofs_93_0.m`, a function called by `hycom_sampleMonths.m`, was also created by Dr. Gopalakrishnan for the same purpose.
 
-**NOTE:** makeSSP.m is presently only configured for the north Western Atlantic ocean. A future generation of the program will be generalized for any area of interest. The following step (making propagation models with bellhop_PropMod.m) is already applicable globally.
-
 # 1. Required data
 * Create a local folder on your device where HYCOM data can be downloaded.
 
@@ -12,7 +10,7 @@ The script calls the function `hycom_sampleMonths.m`, which samples ocean state 
 
 Before hitting RUN, under Parameters defined by user, enter:
 * The information for your input and export directories, as well as your local HYCOM download directory. (This local directory has been implemented in case your final directory is on Google Drive via File Steam, as the scripts cannot save there directly.)
-* The coordinates of your study sites.
+* The coordinates of your study region (your study sites should be well within this)
 * The start and end months of your study period.
 * Select whether or not to plot SSPs as they are calculated. These plots are not saved.
 
