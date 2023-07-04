@@ -8,9 +8,10 @@
 * Sediment data (if using Bottom Model options G or Y)
 
 # 2. User input
+A user input template, formatted as an .xlsx document, is provided. In column B, enter the following:
 Before hitting RUN, under Parameters defined by user, enter:
 * Author name and notes (optional)
-* Name of site and region
+* Name of the site and region
 * Input and Export paths, including intermediate save directory on your local machine
   * **NOTE 1:** The BELLHOP program can only interpret file path names that are 80 characters or less. For BELLHOP to run properly, please ensure the names of your local file paths (including the 15-character file names, frequency folders and run folder) are below this limit.
   * **NOTE 2:** The program cannot save directly to Google Drive via File Stream. The local intermediate directory is provided if you would like to place the final save directory on Google Drive.
@@ -21,16 +22,25 @@ Before hitting RUN, under Parameters defined by user, enter:
   * Source depth
   * Hydrophone latitude, longitude, and depth
   * Source frequency(ies)
-* Bottom model _**(See Page IV "The Bottom Model" for more information)**_
-  * Option A: Manual Acousto Elastic Half-Space (AEHS) properties
-    * Shear Speed (default 150 m/s)
-    * Density (default 1.7 g/cm<sup>3</sup>).
-    * Compressional attenuation (default 0.1)
-  * Option G: Grain Size
-    * Select sediment data: BST (B) or IMLGS (I)
-  * Option Y: "Algorithm Y" - Use grain size and frequency to determine AEHS properties
-    * Select sediment data: BST (B) or IMLGS (I)
-    * Enter surficial sediment depth for shear velocity calculations.
+* Modeling specifications
+  * Bathymetry model
+  * Sound speed interpolation method
+  * Surface model
+  * Bottom attenuation
+  * Thorpe volume attenuation
+  * Bottom model _**(See Page IV "The Bottom Model" for more information)**_
+    * Option A: Manual Acousto Elastic Half-Space (AEHS) properties
+      * Compressional speed
+      * Shear Speed (default 150 m/s)
+      * Density (default 1.7 g/cm<sup>3</sup>).
+      * Compressional attenuation (default 0.1)
+      * Shear attenuation
+      * Sediment depth
+    * Option G: Grain Size
+      * Select sediment data: BST (B) or IMLGS (I)
+    * Option Y: "Algorithm Y" - Use grain size and frequency to determine AEHS properties
+      * Select sediment data: BST (B) or IMLGS (I)
+      * Select whether or not to only use low resolution data
 * Output range and resolution
   * Range of radials you want to model
   * Range resolution
