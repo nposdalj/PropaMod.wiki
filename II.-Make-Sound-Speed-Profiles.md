@@ -47,3 +47,6 @@ After all the monthly SSPs have been generated for the requested time period, th
   * In turn, hycom_sampleMonths.m calls `ext_hycom_gofs_93_0.m` to download the data.
 * `makeSSP.m` calls the function `salt_water_c.m`[<sup>2</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References) to calculate sound speed using water temperature, salinity, and depth.
 * `makeSSP.m` calls the function `inpaint_nans.m`[<sup>3</sup>](https://github.com/nposdalj/PropaMod/wiki/V.-References) to extrapolate theoretical sound speed below the bathymetry, using existing data points at that depth.
+
+# 6. Sensitivity Analysis
+As sound speed in the ocean varies seasonally, the sensitivity of the propagation models to seasonal shifts in sound speed was analyzed, using site NC as a test subject. For each month of the year, the average sound speed was calculated among nine depth levels (200m through 1000 m, spaced 10m apart). Partial sound propagation models (each with 4 evenly spaced radials around the hydrophone) were generated for the months with the greatest and least average sound speeds (September and August, respectively) at NC. A visual comparison of the radial cross sections of received level revealed no significant difference between the two models, so it was concluded that the overall average sound speed profile could be used to model sound propagation reliably.
